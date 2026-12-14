@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18352d">
+<meta name="description" content="Assistant personnel pour gérer ton activité d'achat-revente Vinted.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>Vinted Business Assistant</title>
+<style>
+:root{--ink:#19372f;--muted:#75827b;--cream:#f6f3eb;--paper:#fffefa;--line:#e7e2d7;--accent:#c89e72;--green:#287354;--red:#b34e42;--shadow:0 10px 30px #233c2c12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+header{background:var(--ink);color:#fff;padding:22px 18px 20px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#d7b58f;color:var(--ink);display:grid;place-items:center;font-size:23px;font-weight:900}
+h1{font-size:17px;letter-spacing:.08em;margin:0}header p{margin:3px 0 0;color:#d4dfd8;font-size:12px}
+.hero{margin-top:22px;font-size:25px;font-weight:750;line-height:1.13;max-width:290px}.sub{color:#d4dfd8;font-size:13px;margin-top:8px}
+.wrap{padding:16px;max-width:760px;margin:auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-1px}
+.card,.stat{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}
+.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:23px;display:block;margin-top:3px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;overflow-x:auto;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 8px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--green);font-weight:800}
+h2{font-size:20px;margin:20px 0 10px}h3{font-size:15px;margin:0 0 12px}
+label{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit;outline:none}
+textarea{min-height:90px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary,.btn{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:12px 15px;font-weight:700;width:100%;margin-top:12px;font:inherit;cursor:pointer}
+button.secondary{background:#eee9df;color:var(--ink);border:0;border-radius:10px;padding:9px 12px;font-weight:650}
+button.danger{background:#f8e9e5;color:var(--red);border:0;border-radius:10px;padding:9px 12px}
+.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;background:#e8f2eb;color:var(--green);padding:4px 8px;border-radius:30px;font-size:11px;font-weight:700}
+.item{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:9px;background:var(--paper)}
+.itemtop{display:flex;justify-content:space-between;gap:10px}.item strong{display:block}.item .actions{display:flex;gap:7px;margin-top:10px}
+.result{background:#f0eee6;border-radius:13px;padding:13px;margin-top:12px}
+.hidden{display:none!important}.tab{display:none}.tab.active{display:block}
+.chatlog{height:48vh;min-height:260px;max-height:520px;overflow:auto;background:#f0eee6;border-radius:13px;padding:12px}.bubble{max-width:92%;padding:10px 12px;border-radius:13px;margin:8px 0;white-space:pre-wrap;font-size:13px}.bubble.bot{background:#fffefa;border:1px solid var(--line);margin-right:auto}.bubble.user{background:#19372f;color:#fff;margin-left:auto}.chatrow{display:flex;gap:7px;align-items:end}.chatrow input{flex:1;min-width:0}.chatrow button{width:auto;white-space:nowrap;margin-top:0}.preview{white-space:pre-wrap;background:#f0eee6;padding:13px;border-radius:12px;font-size:13px;margin-top:10px}
+.photo{width:100%;max-height:220px;object-fit:contain;background:#f0eee6;border-radius:12px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.wrap{padding:22px}.hero{max-width:500px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">V</div><div><h1>VINTED BUSINESS</h1><p>PERSONAL RESELLER ASSISTANT</p></div><span style="margin-left:auto;font-size:11px;color:#d7b58f">V5.0</span></div>
+ <div class="hero">Achète mieux.<br>Vends plus intelligemment.</div>
+ <div class="sub">Ton espace personnel d'achat-revente.</div>
+</header>
+<main class="wrap">
+<section id="dashboard" class="tab active">
+ <div class="stats">
+  <div class="stat"><small>Chiffre d'affaires</small><strong id="revenue">0 €</strong></div>
+  <div class="stat"><small>Bénéfices réalisés</small><strong id="profit">0 €</strong></div>
+  <div class="stat"><small>Articles en stock</small><strong id="stockCount">0</strong></div>
+  <div class="stat"><small>Marge potentielle</small><strong id="potential">0 €</strong></div>
+ </div>
+ <h2>Vue d'ensemble</h2>
+ <div class="card"><h3>Ton activité</h3><div id="summary" class="muted">Ajoute ton premier article pour commencer à suivre ton activité.</div></div>
+ <div class="card" style="margin-top:14px;border:1px solid #d7b58f">
+  <h3>📲 Installer comme une vraie application (sans Firefox)</h3>
+  <p class="muted">Pour ne plus ouvrir cette application dans Firefox, installe-la depuis <strong>Google Chrome</strong> puis lance-la avec sa nouvelle icône.</p>
+  <ol class="muted" style="padding-left:20px;line-height:1.7;margin-bottom:8px">
+   <li>Ouvre cette adresse HTTPS dans <strong>Google Chrome</strong> (pas Firefox).</li>
+   <li>Dans Chrome, touche <strong>⋮</strong> puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</li>
+   <li>Confirme l'installation, puis ferme l'onglet du navigateur.</li>
+   <li>Supprime l'ancien raccourci Firefox de l'écran d'accueil et ouvre la nouvelle icône Vinted Business.</li>
+  </ol>
+  <p class="muted">Si Chrome n'est pas ton navigateur par défaut : Paramètres Samsung → Applications → Applications par défaut → Application de navigateur → Chrome.</p>
+ </div>
+ <h2>Actions rapides</h2>
+ <div class="grid">
+  <button class="secondary" onclick="showTab('stock')">＋ Ajouter un article</button>
+  <button class="secondary" onclick="showTab('listing')">✎ Créer une annonce</button>
+  <button class="secondary" onclick="showTab('scanner')">⌕ Analyser un vêtement</button>
+  <button class="secondary" onclick="showTab('tools')">€ Calculer une marge</button>
+  <button class="secondary" onclick="showTab('import')">⇩ Importer mes données Vinted</button>
+  <button class="secondary" onclick="showTab('bot')">🤖 Parler au bot Vinted</button>
+ </div>
+ <h2>Conseil de gestion</h2>
+ <div class="card muted">Renseigne tous tes frais (achat, nettoyage, emballage et éventuels frais de plateforme) pour suivre ton bénéfice net réel. Les estimations de prix doivent être vérifiées avec des articles comparables réellement vendus.</div>
+</section>
+
+<section id="stock" class="tab">
+ <h2>Gestion du stock</h2>
+ <div class="card">
+  <h3>Ajouter / modifier un article</h3>
+  <input id="editId" type="hidden">
+  <label>Nom du vêtement</label><input id="pname" placeholder="Ex. Pull col camionneur">
+  <div class="grid"><div><label>Marque</label><input id="brand" placeholder="Marque"></div><div><label>Taille</label><input id="size" placeholder="S, M, 38..."></div></div>
+  <div class="grid"><div><label>Prix d'achat (€)</label><input id="buy" type="number" min="0" step=".01" placeholder="0"></div><div><label>Prix de vente visé (€)</label><input id="sell" type="number" min="0" step=".01" placeholder="0"></div></div>
+  <div class="grid"><div><label>Autres frais (€)</label><input id="fees" type="number" min="0" step=".01" value="0"></div><div><label>Statut</label><select id="status"><option>En stock</option><option>En ligne</option><option>Vendu</option></select></div></div>
+  <label>Prix de vente réel (€) – si vendu</label><input id="actual" type="number" min="0" step=".01" placeholder="Laisser vide si non vendu">
+  <button class="primary" onclick="saveItem()">Enregistrer l'article</button>
+  <p class="muted">Les données sont enregistrées dans le stockage local de ce navigateur.</p>
+ </div>
+ <h2>Mes articles</h2>
+ <div class="card" style="margin-bottom:10px">
+  <label for="stockSearch">Rechercher un article</label><input id="stockSearch" placeholder="Nom, marque ou taille…" oninput="renderItems()">
+  <div class="grid"><div><label for="stockFilter">Filtrer par statut</label><select id="stockFilter" onchange="renderItems()"><option value="Tous">Tous les statuts</option><option>En stock</option><option>En ligne</option><option>Vendu</option></select></div><div><label for="stockSort">Trier par</label><select id="stockSort" onchange="renderItems()"><option value="recent">Plus récents</option><option value="margin">Marge potentielle</option><option value="buy">Prix d'achat croissant</option><option value="name">Nom A → Z</option></select></div></div>
+  <p id="stockResults" class="muted">Tous tes articles sont affichés.</p>
+ </div>
+ <div id="items"></div>
+ <div class="grid"><button class="secondary" onclick="exportCSV()">Exporter en CSV</button><button class="secondary" onclick="backup()">Sauvegarder JSON</button></div>
+ <label>Restaurer une sauvegarde JSON</label><input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreBackup(event)">
+</section>
+
+<section id="import" class="tab">
+ <h2>Importer mes données Vinted</h2>
+ <div class="card">
+  <h3>1. Sélectionne ton export Vinted</h3>
+  <p class="muted">Choisis le fichier ZIP officiel reçu de Vinted. Tu peux aussi importer un fichier CSV, HTML ou JSON.</p>
+  <label for="vintedImportFile">Fichier à analyser</label><input id="vintedImportFile" type="file" accept=".zip,.csv,.html,.htm,.json,application/zip,text/csv,text/html,application/json">
+  <button class="primary" id="analyzeImport">Analyser le fichier</button>
+  <p class="muted">Le fichier est lu directement sur ton téléphone. Il n'est envoyé à aucun serveur et aucun mot de passe n'est demandé.</p>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>2. Vérifie les articles détectés</h3>
+  <div id="importStatus" class="muted">Aucun fichier analysé.</div><div id="importPreview" style="overflow:auto;margin-top:10px"></div>
+  <button class="primary" id="applyImport" disabled>Ajouter les articles reconnus à mon stock</button>
+  <button class="secondary" id="clearImport" style="margin-top:8px;width:100%">Effacer la sélection</button>
+  <p class="muted" style="margin-top:10px">Les doublons reconnus sont ignorés. Si le prix d'achat n'est pas présent dans l'export, il sera mis à 0 € : complète-le avant de calculer tes bénéfices. Vérifie les statuts et les montants importés.</p>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Où récupérer le fichier ?</h3><p class="muted">Dans Vinted : Profil → Paramètres → Paramètres de confidentialité → Gérer les données du compte → Demander les données. Vinted t'enverra un lien pour télécharger ton archive ZIP.</p></div>
+</section>
+<section id="listing" class="tab">
+ <h2>Créateur d'annonces</h2>
+ <div class="card">
+  <label>Titre de l'annonce</label><input id="ltitle" placeholder="Ex. Pull noir col camionneur">
+  <div class="grid"><div><label>Taille</label><input id="lsize" placeholder="S"></div><div><label>État</label><select id="condition"><option>Très bon état</option><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Bon état</option><option>État satisfaisant</option></select></div></div>
+  <label>Description et détails vérifiés</label><textarea id="details" placeholder="Couleur, matière, coupe, mesures, défauts éventuels..."></textarea>
+  <button class="primary" onclick="makeListing()">Préparer mon annonce</button>
+  <div id="listingPreview" class="preview hidden"></div>
+  <button class="secondary" onclick="copyListing()">Copier l'annonce</button>
+ </div>
+ <h2>Hashtags SEO</h2>
+ <div class="card">
+  <p class="muted">Génère des mots-clés adaptés au type de vêtement. Vérifie leur pertinence et les règles de la plateforme avant publication.</p>
+  <label>Type de vêtement / caractéristiques</label><input id="tagTopic" placeholder="Ex. pull noir col camionneur femme">
+  <label>Marque (facultatif, uniquement si présente dans le titre)</label><input id="tagBrand" placeholder="Marque exacte">
+  <button class="primary" onclick="makeTags()">Générer les hashtags</button>
+  <div id="tagPreview" class="preview hidden"></div><button class="secondary" onclick="copyTags()">Copier les hashtags</button>
+ </div>
+</section>
+
+<section id="scanner" class="tab">
+ <h2>Analyse d'un vêtement</h2>
+ <div class="card">
+  <p class="muted">Ajoute une photo pour la consulter pendant que tu renseignes les caractéristiques. Cette version ne dispose pas encore d'une reconnaissance IA automatique.</p>
+  <label>Photo du vêtement</label><input type="file" accept="image/*" capture="environment" id="photoInput" onchange="previewPhoto(event)">
+  <img id="photoPreview" class="photo hidden" alt="Aperçu du vêtement">
+  <label>Type / marque / modèle identifié</label><input id="scanName" placeholder="Ex. Veste en laine, marque...">
+  <div class="grid"><div><label>Prix d'achat (€)</label><input id="scanBuy" type="number" min="0" step=".01"></div><div><label>Prix de revente estimé (€)</label><input id="scanSell" type="number" min="0" step=".01"></div></div>
+  <label>Comparables observés (liens ou notes)</label><textarea id="comparables" placeholder="Note ici les annonces comparables, leurs prix et leur état."></textarea>
+  <button class="primary" onclick="scanCalc()">Calculer le potentiel</button><div id="scanResult" class="result hidden"></div>
+ </div>
+</section>
+
+<section id="tools" class="tab">
+ <h2>Calculateur de rentabilité</h2>
+ <div class="card">
+  <div class="grid"><div><label>Prix d'achat (€)</label><input id="cBuy" type="number" min="0" step=".01" value="10"></div><div><label>Prix de vente (€)</label><input id="cSell" type="number" min="0" step=".01" value="35"></div></div>
+  <div class="grid"><div><label>Autres frais (€)</label><input id="cFees" type="number" min="0" step=".01" value="0"></div><div><label>Bénéfice minimum souhaité (€)</label><input id="cGoal" type="number" min="0" step=".01" value="10"></div></div>
+  <button class="primary" onclick="calculate()">Calculer</button><div id="calcResult" class="result">Renseigne tes montants pour calculer ta marge.</div>
+ </div>
+ <h2>Assistant d'achat : combien payer ?</h2>
+ <div class="card">
+  <p class="muted">Avant d'acheter un vêtement, indique son prix de revente réaliste et le bénéfice que tu souhaites obtenir. Le calcul te donne ton prix d'achat maximum.</p>
+  <div class="grid"><div><label for="buyResale">Prix de revente estimé (€)</label><input id="buyResale" type="number" min="0" step=".01" value="45"></div><div><label for="buyCosts">Frais totaux prévus (€)</label><input id="buyCosts" type="number" min="0" step=".01" value="2"></div></div>
+  <div class="grid"><div><label for="buyProfit">Bénéfice minimum souhaité (€)</label><input id="buyProfit" type="number" min="0" step=".01" value="15"></div><div><label for="buyBudget">Budget disponible (€)</label><input id="buyBudget" type="number" min="0" step=".01" value="100"></div></div>
+  <button class="primary" onclick="calculateBuyLimit()">Calculer mon prix d'achat maximum</button>
+  <div id="buyLimitResult" class="result" aria-live="polite">Renseigne les chiffres pour connaître ton prix d'achat maximum.</div>
+ </div>
+ <h2>Aide à la négociation</h2>
+ <div class="card">
+  <label>Offre reçue (€)</label><input id="offer" type="number" step=".01" value="25">
+  <label>Ton prix minimum (€)</label><input id="minimum" type="number" step=".01" value="30">
+  <button class="primary" onclick="negotiate()">Préparer une réponse</button><div id="negResult" class="result hidden"></div><button class="secondary" onclick="copyNegotiation()">Copier la réponse</button>
+ </div>
+</section>
+<section id="bot" class="tab">
+ <h2>🤖 Bot Vinted — ton assistant personnel</h2>
+ <div class="card">
+  <p class="muted">Décris ce que tu veux faire : préparer une annonce, créer tes hashtags, calculer une marge, suivre ton stock ou préparer une négociation. Le bot utilise les données enregistrées dans cette application.</p>
+  <div id="botChat" class="chatlog" aria-live="polite"><div class="bubble bot">Salut ! Je suis ton assistant Vinted. 👋<br><br>Je peux t'aider à préparer tes annonces, optimiser tes hashtags, calculer tes bénéfices, organiser ton stock et préparer tes réponses aux acheteurs.<br><br>Essaie : « Fais le bilan de mon stock », « Quel article a la meilleure marge ? » ou « Combien maximum payer pour un vêtement revendu 45 € ? ».</div></div>
+  <label for="botMessage">Ton message</label>
+  <div class="chatrow"><input id="botMessage" placeholder="Ex. Calcule ma marge sur un pull acheté 12 €…" onkeydown="if(event.key==='Enter')sendBotMessage()"><button class="primary" onclick="sendBotMessage()">Envoyer</button></div>
+  <div class="grid"><button class="secondary" onclick="botQuick('Fais le bilan de mon stock')">Bilan du stock</button><button class="secondary" onclick="botQuick('Aide-moi à créer une annonce')">Créer une annonce</button><button class="secondary" onclick="botQuick('Comment optimiser mes hashtags ?')">Hashtags SEO</button><button class="secondary" onclick="botQuick('Comment importer mes données Vinted ?')">Importer mes données</button><button class="secondary" onclick="botQuick('Quel article a la meilleure marge ?')">Meilleure marge</button><button class="secondary" onclick="botQuick('Combien maximum payer pour un vêtement revendu 45 € ?')">Prix d’achat max</button></div>
+ </div>
+ <p class="muted">Limite : ce bot intégré fonctionne comme un assistant local à commandes guidées. Il ne se connecte pas à Vinted, ne consulte pas les annonces en direct et ne publie ni n'envoie de messages à ta place.</p>
+</section>
+<footer>Vinted Business Assistant · Outil indépendant non affilié à Vinted.</footer>
+</main>
+<nav>
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><b>⌂</b>Accueil</button>
+ <button data-tab="stock" onclick="showTab('stock')"><b>▣</b>Stock</button>
+ <button data-tab="import" onclick="showTab('import')"><b>⇩</b>Import</button>
+ <button data-tab="listing" onclick="showTab('listing')"><b>✎</b>Annonces</button>
+ <button data-tab="scanner" onclick="showTab('scanner')"><b>⌕</b>Photo</button>
+ <button data-tab="tools" onclick="showTab('tools')"><b>€</b>Outils</button>
+ <button data-tab="bot" onclick="showTab('bot')"><b>🤖</b>Bot</button>
+</nav>
+<script>
+const KEY='vintedBusinessAssistant.items.v1';let products=load(),lastListing='',lastTags='',lastReply='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(products));render()}
+function money(n){return (Number(n)||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
+function num(id){return Number(document.getElementById(id).value)||0}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
+function saveItem(){let id=document.getElementById('editId').value;let name=pname.value.trim();if(!name){alert('Ajoute le nom du vêtement.');return}let old=products.find(x=>x.id===id);let item={id:id||String(Date.now()),name,brand:brand.value.trim(),size:size.value.trim(),buy:num('buy'),sell:num('sell'),fees:num('fees'),status:status.value,actual:num('actual'),createdAt:old?.createdAt||new Date().toISOString(),soldAt:status.value==='Vendu'?(old?.soldAt||new Date().toISOString()):''};if(id)products=products.map(x=>x.id===id?item:x);else products.unshift(item);persist();['editId','pname','brand','size','buy','sell','actual'].forEach(x=>document.getElementById(x).value='');fees.value='0';status.value='En stock'}
+function editItem(id){let x=products.find(p=>p.id===id);if(!x)return;editId.value=x.id;pname.value=x.name;brand.value=x.brand;size.value=x.size;buy.value=x.buy;sell.value=x.sell;fees.value=x.fees;status.value=x.status;actual.value=x.actual||'';showTab('stock')}
+function deleteItem(id){if(confirm('Supprimer cet article ?')){products=products.filter(x=>x.id!==id);persist()}}
+function markSold(id){let x=products.find(p=>p.id===id);if(!x)return;let p=prompt('Prix de vente réel (€)',String(x.sell));if(p===null)return;x.actual=Number(p)||0;x.status='Vendu';x.soldAt=new Date().toISOString();persist()}
+function render(){let sold=products.filter(x=>x.status==='Vendu');let stock=products.filter(x=>x.status!=='Vendu');let rev=sold.reduce((s,x)=>s+(x.actual||x.sell),0);let prof=sold.reduce((s,x)=>s+(x.actual||x.sell)-x.buy-x.fees,0);let pot=stock.reduce((s,x)=>s+x.sell-x.buy-x.fees,0);revenue.textContent=money(rev);profit.textContent=money(prof);stockCount.textContent=stock.length;potential.textContent=money(pot);summary.textContent=`${products.length} article(s) enregistré(s), ${sold.length} vendu(s), ${stock.length} en stock ou en ligne. Capital investi : ${money(products.reduce((s,x)=>s+x.buy+x.fees,0))}.`;renderItems()}
+function renderItems(){const box=document.getElementById('items');if(!box)return;const q=(document.getElementById('stockSearch')?.value||'').trim().toLowerCase(),filter=document.getElementById('stockFilter')?.value||'Tous',sort=document.getElementById('stockSort')?.value||'recent';let list=products.filter(x=>(filter==='Tous'||x.status===filter)&&[x.name,x.brand,x.size].join(' ').toLowerCase().includes(q));list.sort((a,b)=>sort==='margin'?((b.sell-b.buy-b.fees)-(a.sell-a.buy-a.fees)):sort==='buy'?(a.buy-b.buy):sort==='name'?a.name.localeCompare(b.name,'fr'):(Date.parse(b.createdAt||0)-Date.parse(a.createdAt||0)));document.getElementById('stockResults').textContent=`${list.length} article(s) affiché(s) sur ${products.length}.`;box.innerHTML=list.length?list.map(x=>`<div class="item"><div class="itemtop"><div><strong>${esc(x.name)}</strong><span class="muted">${esc(x.brand||'Sans marque')} · ${esc(x.size||'Taille non précisée')}</span></div><span class="pill">${esc(x.status)}</span></div><p class="muted">Achat ${money(x.buy)} · Vente visée ${money(x.sell)} · Frais ${money(x.fees)}${x.soldAt?' · Vendu le '+new Date(x.soldAt).toLocaleDateString('fr-FR'):''}</p><strong>${x.status==='Vendu'?'Bénéfice réalisé':'Marge potentielle'} : ${money((x.status==='Vendu'?(x.actual||x.sell):x.sell)-x.buy-x.fees)}</strong><div class="actions"><button class="secondary" onclick="editItem('${x.id}')">Modifier</button>${x.status!=='Vendu'?`<button class="secondary" onclick="markSold('${x.id}')">Marquer vendu</button>`:''}<button class="danger" onclick="deleteItem('${x.id}')">Supprimer</button></div></div>`).join(''):'<p class="muted">Aucun article ne correspond à ta recherche.</p>'}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeListing(){let t=ltitle.value.trim();if(!t){alert('Renseigne le titre.');return}lastListing=`${t}\n\n${details.value.trim()}\n\n• Taille : ${lsize.value||'Non précisée'}\n• État : ${condition.value}\n\nEnvoi soigné. N'hésite pas à me contacter pour toute question.`;listingPreview.textContent=lastListing;listingPreview.classList.remove('hidden')}
+function copyListing(){if(!lastListing)makeListing();if(lastListing)navigator.clipboard?.writeText(lastListing).then(()=>alert('Annonce copiée.')).catch(()=>alert('Copie non disponible : sélectionne le texte.'))}
+function makeTags(){let raw=tagTopic.value.trim();if(!raw){alert('Indique le type de vêtement.');return}const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');const words=raw.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(norm).filter(Boolean);const brandName=norm(tagBrand.value.trim());const counts=[20,10,10,10,10,10,10];const groups=[
+ [...words,'vetement','secondevie','occasion','dressing','tendance','modefemme','modehomme','pieceunique','tenuedujour','vetementseconde','achatmalin','lookdujour','styleurbain','modecirculaire','bellepiece','basiquechic','garderobeminimaliste','secondegarde robe','bonplanmode'],
+ ['kleidung','gebrauchtkleidung','secondhandkleidung','outfitinspiration','stilvoll','vintagekleidung','alltagslook','garderobe','damenmode','herrenmode'],
+ ['ropa','segundamano','ropasegundamano','ropacasual','estilourbano','armario','tendencia','lookdiario','modacircular','ropavintage'],
+ ['abbigliamento','secondamano','abbigliamentousato','stilequotidiano','guardaroba','modaitaliana','lookcasual','modacircolare','vestitivintage','outfititaliano'],
+ ['roupa','segundamao','roupasegundamao','estilo','guardaroupa','lookdodia','roupacasual','vestuario','modaconsciente','pecavintage'],
+ ['kleding','tweedehands','tweedekleding','kledingstijl','dagelijkseoutfit','garderobenl','vintagekledingnl','dameskleding','herenkleding','duurzamekleding'],
+ ['clothing','preowned','secondhandfashion','outfitinspo','wardrobe','everydaystyle','casualwear','timelessstyle','vintagefind','fashionfind']
+ ];if(brandName)groups[0].unshift(brandName);const used=new Set(),out=[];groups.forEach((g,i)=>{let picked=[];for(const w of g){const tag=norm(w);if(tag&&!used.has(tag)){used.add(tag);picked.push('#'+tag)}if(picked.length===counts[i])break}let n=1;while(picked.length<counts[i]){const tag=['style','look','mode','wear','classic','daily','trend','outfit','basic','chic'][n%10]+['fr','de','es','it','pt','nl','en'][i]+n++;if(!used.has(tag)){used.add(tag);picked.push('#'+tag)}}out.push(...picked)});lastTags=out.join(' ');tagPreview.textContent=lastTags;tagPreview.classList.remove('hidden')}
+function copyTags(){if(!lastTags)makeTags();if(lastTags)navigator.clipboard?.writeText(lastTags).then(()=>alert('Hashtags copiés.')).catch(()=>alert('Copie non disponible.'))}
+function calculate(){let b=num('cBuy'),s=num('cSell'),f=num('cFees'),g=num('cGoal'),net=s-b-f,roi=b>0?net/b*100:0,max=s-f-g;calcResult.innerHTML=`<strong>Bénéfice estimé : ${money(net)}</strong><br>Rentabilité sur achat : ${roi.toFixed(1)} %<br>Prix d'achat maximum pour atteindre ton objectif : ${money(max)}<br><span class="muted">Calcul indicatif hors frais non renseignés et éventuelles réductions.</span>`}
+function calculateBuyLimit(){const resale=num('buyResale'),costs=num('buyCosts'),goal=num('buyProfit'),budget=num('buyBudget');const limit=resale-costs-goal;const safe=Math.max(0,limit);const qty=safe>0?Math.floor(budget/safe):0;const out=document.getElementById('buyLimitResult');if(resale<=0){out.textContent='Indique un prix de revente supérieur à 0 €.';return}out.innerHTML=`<strong>Prix d'achat maximum : ${money(safe)}</strong><br>Revente estimée : ${money(resale)}<br>Frais prévus : ${money(costs)}<br>Bénéfice visé : ${money(goal)}<br><strong>Avec ton budget de ${money(budget)}, tu peux acheter environ ${qty} article(s) à ce prix maximum.</strong><br><span class="muted">Si le prix d'achat dépasse ${money(safe)}, ton bénéfice sera inférieur à ton objectif. Vérifie que le prix de revente est réaliste et que tous les frais sont inclus.</span>`}
+function negotiate(){let o=num('offer'),m=num('minimum');lastReply=o>=m?`Merci pour votre offre ! Je peux accepter votre proposition de ${money(o)}.`:`Merci pour votre offre ! Je peux vous proposer un prix de ${money(m)}.`;negResult.textContent=lastReply;negResult.classList.remove('hidden')}
+function copyNegotiation(){if(!lastReply)negotiate();navigator.clipboard?.writeText(lastReply).then(()=>alert('Réponse copiée.')).catch(()=>alert('Copie non disponible.'))}
+function scanCalc(){let b=num('scanBuy'),s=num('scanSell');scanResult.innerHTML=`<strong>${esc(scanName.value||'Article')}</strong><br>Marge brute estimée : <strong>${money(s-b)}</strong><br><span class="muted">Vérifie le prix estimé avec plusieurs articles comparables de même marque, modèle, taille et état. La photo n'est pas analysée automatiquement dans cette version.</span>`;scanResult.classList.remove('hidden')}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);photoPreview.src=u;photoPreview.classList.remove('hidden')}
+function exportCSV(){let rows=[['Nom','Marque','Taille','Achat','Vente visée','Frais','Statut','Vente réelle'],...products.map(x=>[x.name,x.brand,x.size,x.buy,x.sell,x.fees,x.status,x.actual||''])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download('vinted-stock.csv','text/csv;charset=utf-8', '\ufeff'+csv)}
+function backup(){download('vinted-sauvegarde.json','application/json',JSON.stringify(products,null,2))}
+function download(n,t,c){let a=document.createElement('a');let u=URL.createObjectURL(new Blob([c],{type:t}));a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;products=d;persist();alert('Sauvegarde restaurée.')}catch(_){alert('Fichier de sauvegarde invalide.')}};r.readAsText(f)}
+
+// Assistant local Vinted : aide contextuelle basée sur les données présentes dans l'application.
+function botSay(message,who='bot'){const log=document.getElementById('botChat');const div=document.createElement('div');div.className='bubble '+who;div.textContent=message;log.appendChild(div);log.scrollTop=log.scrollHeight}
+function botQuick(text){document.getElementById('botMessage').value=text;sendBotMessage()}
+function sendBotMessage(){const input=document.getElementById('botMessage');const q=input.value.trim();if(!q)return;input.value='';botSay(q,'user');const t=q.toLowerCase();let a='';
+ if(/bilan|stock|combien.*article|mes ventes|chiffre d.affaires|benefice|bénéfice/.test(t)){const sold=products.filter(x=>x.status==='Vendu'),active=products.filter(x=>x.status!=='Vendu'),rev=sold.reduce((s,x)=>s+(Number(x.actual)||Number(x.sell)||0),0),profit=sold.reduce((s,x)=>s+(Number(x.actual)||Number(x.sell)||0)-(Number(x.buy)||0)-(Number(x.fees)||0),0),potential=active.reduce((s,x)=>s+(Number(x.sell)||0)-(Number(x.buy)||0)-(Number(x.fees)||0),0);a=`Voici ton bilan actuel :\n• Articles enregistrés : ${products.length}\n• En stock / en ligne : ${active.length}\n• Vendus : ${sold.length}\n• Chiffre d'affaires suivi : ${money(rev)}\n• Bénéfice estimé sur les ventes : ${money(profit)}\n• Marge potentielle du stock restant : ${money(potential)}\n\nCes chiffres dépendent des prix et frais que tu as renseignés.`}
+ else if(/meilleur.*marge|marge.*forte|plus rentable|quoi.*mettre en ligne|quel article.*vendre/.test(t)){const candidates=products.filter(x=>x.status!=='Vendu').sort((a,b)=>(b.sell-b.buy-b.fees)-(a.sell-a.buy-a.fees));if(!candidates.length)a='Tu n’as pas encore d’article en stock. Ajoute tes achats pour que je puisse comparer leur rentabilité.';else{const best=candidates[0],margin=best.sell-best.buy-best.fees;a=`L’article avec la meilleure marge potentielle est : ${best.name}${best.brand?' · '+best.brand:''}.\nPrix d’achat : ${money(best.buy)}\nPrix de vente visé : ${money(best.sell)}\nFrais : ${money(best.fees)}\nMarge potentielle : ${money(margin)}.\n\nC’est une estimation basée sur tes prix saisis, pas une garantie de vente.`;showTab('stock')}}
+ else if(/annonce|description|titre/.test(t)){showTab('listing');a='Je t’ai ouvert le créateur d’annonces. Renseigne le titre, la taille, l’état et les détails réels du vêtement, puis appuie sur « Préparer mon annonce ». Je peux ensuite t’aider à améliorer le texte.'}
+ else if(/hashtag|mot.cl|seo/.test(t)){showTab('listing');a='Je t’ai ouvert la rubrique Annonces, à la partie Hashtags SEO. Indique le type de vêtement et la marque uniquement si elle figure dans le titre. Génère ensuite tes mots-clés et vérifie qu’ils correspondent bien à l’article.'}
+ else if(/import|export|donnees|données|archive|zip/.test(t)){showTab('import');a='La rubrique Import est ouverte. Sélectionne le fichier ZIP officiel téléchargé depuis Vinted, lance l’analyse, vérifie les articles détectés puis valide. L’import est local et ne synchronise pas ton compte en direct.'}
+ else if(/marge|rentabil|calcul|profit.*article/.test(t)){showTab('tools');a='La rubrique Calculateur est ouverte. Entre le prix d’achat, le prix de vente visé, les frais et ton bénéfice minimum, puis appuie sur Calculer.'}
+ else if(/negoci|négoci|offre|acheteur|proposition/.test(t)){showTab('tools');a='La rubrique Aide à la négociation est ouverte. Renseigne l’offre reçue et ton prix minimum pour préparer une réponse polie. Le message reste à copier et envoyer toi-même.'}
+ else if(/combien.*payer|prix.*achat.*max|maximum.*achat|acheter.*combien|prix.*acheter/.test(t)){showTab('tools');a='Je t’ai ouvert le calculateur d’achat. Indique le prix de revente réaliste, les frais et le bénéfice minimum souhaité : je calculerai le prix d’achat maximum à ne pas dépasser.'}
+ else if(/prix|estimation|vendre rapidement|rentable|acheter/.test(t)){showTab('scanner');a='Pour évaluer le potentiel d’un vêtement, renseigne son modèle, sa marque, sa taille, son état, ton prix d’achat et les prix de plusieurs articles comparables. Le calculateur t’aidera à estimer la marge. Je ne consulte pas les prix Vinted en direct dans cette version.'}
+ else if(/bonjour|salut|hello/.test(t)){a='Salut ! Dis-moi ce que tu souhaites faire : préparer une annonce, générer des hashtags, analyser ta rentabilité, organiser ton stock ou préparer une négociation.'}
+ else{a='Je peux préparer tes annonces, générer tes hashtags, faire le bilan de ton stock, trouver l’article ayant la meilleure marge potentielle, calculer ta rentabilité et préparer une négociation. Pour une estimation du marché, ajoute des liens ou des prix comparables : je ne consulte pas Vinted en direct.'}
+ botSay(a,'bot');}
+
+// Import d'archive Vinted : lecture locale, sans connexion ni envoi de données.
+let importCandidates=[];
+const normKey=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function parseCSV(text){const first=text.split(/\r?\n/,1)[0]||'';const delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=!q;else if(c===delim&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);if(rows.length<2)return[];const headers=rows[0].map(normKey);return rows.slice(1).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]||''])))}
+function pick(o,keys){for(const k of keys){const v=o[normKey(k)];if(v!==undefined&&String(v).trim()!=='')return String(v).trim()}return ''}
+function priceOf(v){const m=String(v??'').replace(/\s/g,'').replace(',','.').match(/-?\d+(?:\.\d{1,2})?/);return m?Math.max(0,Number(m[0])):0}
+function mapImportRow(o,source){const name=pick(o,['title','name','item title','article','titre','nom','product title','item']);if(!name||name.length<2)return null;const price=priceOf(pick(o,['price','item price','amount','prix','selling price','sale price','total']));const statusRaw=pick(o,['status','state','statut','item status']).toLowerCase();const sold=/sold|vente|vendu|completed|complete|closed/.test(statusRaw);const brand=pick(o,['brand','marque']),size=pick(o,['size','taille']),url=pick(o,['url','item url','link','permalink']);const ext=pick(o,['id','item id','item_id','article id'])||url||normKey(name)+'-'+price+'-'+statusRaw;return{id:'import-'+ext,name,brand,size,buy:priceOf(pick(o,['purchase price','buy price','prix achat'])),sell:price,actual:sold?price:0,fees:0,status:sold?'Vendu':(/online|active|en ligne|active/.test(statusRaw)?'En ligne':'En stock'),externalId:ext,importSource:source}}
+function rowsFromHTML(html){const doc=new DOMParser().parseFromString(html,'text/html');let out=[];doc.querySelectorAll('table').forEach(t=>{const trs=[...t.querySelectorAll('tr')];if(trs.length<2)return;const heads=[...trs[0].querySelectorAll('th,td')].map(x=>x.textContent.trim());trs.slice(1).forEach(tr=>{const cells=[...tr.querySelectorAll('td,th')].map(x=>x.textContent.trim());if(cells.length)out.push(Object.fromEntries(heads.map((h,i)=>[normKey(h),cells[i]||''])))});});if(out.length)return out;for(const a of doc.querySelectorAll('a[href*="/items/"],a[href*="/item/"]')){const card=a.closest('tr,article,li,[class*=item],[class*=card]')||a.parentElement?.parentElement||a.parentElement;const title=(a.textContent||a.getAttribute('title')||'').trim()||card?.querySelector('h1,h2,h3,h4')?.textContent?.trim();const text=card?.textContent||a.textContent||'';const m=text.match(/(?:€|EUR)\s*([\d.,]+)|([\d.,]+)\s*(?:€|EUR)/i);if(title)out.push({title,price:m?(m[1]||m[2]):'',url:a.href})}return out}
+async function unzipEntries(file){const b=await file.arrayBuffer(),dv=new DataView(b);let end=-1;for(let i=b.byteLength-22;i>=Math.max(0,b.byteLength-65558);i--){if(dv.getUint32(i,true)===0x06054b50){end=i;break}}if(end<0)throw new Error('Archive ZIP non reconnue.');const count=dv.getUint16(end+10,true);let pos=dv.getUint32(end+16,true),entries=[];for(let n=0;n<count;n++){if(dv.getUint32(pos,true)!==0x02014b50)break;const method=dv.getUint16(pos+10,true),cs=dv.getUint32(pos+20,true),us=dv.getUint32(pos+24,true),nl=dv.getUint16(pos+28,true),el=dv.getUint16(pos+30,true),cl=dv.getUint16(pos+32,true),off=dv.getUint32(pos+42,true),name=new TextDecoder().decode(new Uint8Array(b,pos+46,nl));pos+=46+nl+el+cl;if(name.endsWith('/')||!(/\.(html?|csv|json)$/i).test(name)||us>20000000)continue;if(dv.getUint32(off,true)!==0x04034b50)continue;const start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true),raw=b.slice(start,start+cs);let data;if(method===0)data=raw;else if(method===8){if(!('DecompressionStream'in window))throw new Error('Ce navigateur ne sait pas décompresser ce ZIP. Décompresse-le dans Mes fichiers puis importe les fichiers HTML/CSV.');data=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}else continue;entries.push({name,text:new TextDecoder('utf-8').decode(data)})}return entries}
+function parseImportContent(text,filename){const ext=filename.split('.').pop().toLowerCase();if(ext==='csv')return parseCSV(text).map(o=>mapImportRow(o,filename)).filter(Boolean);if(ext==='json'){const j=JSON.parse(text),arr=Array.isArray(j)?j:(j.items||j.listings||j.data||j.orders||[]);return arr.map(o=>mapImportRow(Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[normKey(k),typeof v==='object'?JSON.stringify(v):v])),filename)).filter(Boolean)}if(ext==='html'||ext==='htm')return rowsFromHTML(text).map(o=>mapImportRow(o,filename)).filter(Boolean);return[]}
+document.getElementById('analyzeImport').addEventListener('click',async()=>{const f=document.getElementById('vintedImportFile').files[0],statusBox=document.getElementById('importStatus'),preview=document.getElementById('importPreview'),btn=document.getElementById('applyImport');if(!f){statusBox.textContent='Sélectionne d’abord un fichier.';return}btn.disabled=true;preview.innerHTML='';statusBox.textContent='Analyse en cours…';try{let found=[];if(f.name.toLowerCase().endsWith('.zip')){const entries=await unzipEntries(f);for(const e of entries){try{found.push(...parseImportContent(e.text,e.name))}catch(_){}}statusBox.textContent=`Archive analysée : ${entries.length} fichier(s) HTML / CSV / JSON examinés.`}else found=parseImportContent(await f.text(),f.name);const seen=new Set();importCandidates=found.filter(x=>{const k=(x.externalId||normKey(x.name)+'-'+x.sell).toLowerCase();if(seen.has(k))return false;seen.add(k);return true});if(!importCandidates.length){statusBox.textContent='Aucun article exploitable reconnu automatiquement. Le format interne de ton export peut nécessiter une adaptation. Tu peux aussi essayer un fichier CSV avec les colonnes titre, prix et statut.';return}const existing=new Set(products.map(x=>(x.externalId||'').toLowerCase()).filter(Boolean));const fresh=importCandidates.filter(x=>!x.externalId||!existing.has(x.externalId.toLowerCase()));statusBox.textContent+=` ${importCandidates.length} article(s) détecté(s), dont ${fresh.length} nouveau(x). Vérifie l’aperçu.`;preview.innerHTML='<table style="width:100%;font-size:12px;border-collapse:collapse"><thead><tr><th align="left">Article</th><th>Prix</th><th>Statut</th></tr></thead><tbody>'+importCandidates.slice(0,100).map(x=>`<tr><td style="padding:7px 3px;border-bottom:1px solid #e7e2d7">${esc(x.name)}<br><span class="muted">${esc([x.brand,x.size].filter(Boolean).join(' · '))}</span></td><td>${money(x.status==='Vendu'?x.actual:x.sell)}</td><td>${esc(x.status)}</td></tr>`).join('')+'</tbody></table>'+(importCandidates.length>100?'<p class="muted">Aperçu limité aux 100 premières lignes.</p>':'');btn.disabled=fresh.length===0}catch(err){importCandidates=[];statusBox.textContent='Erreur de lecture : '+err.message}});
+document.getElementById('applyImport').addEventListener('click',()=>{const existing=new Set(products.map(x=>(x.externalId||'').toLowerCase()).filter(Boolean));let added=0;for(const x of importCandidates){const k=(x.externalId||'').toLowerCase();if(k&&existing.has(k))continue;products.unshift({...x,id:String(Date.now())+'-'+added});if(k)existing.add(k);added++}persist();document.getElementById('importStatus').textContent=`Import terminé : ${added} article(s) ajouté(s). Les doublons identifiés ont été ignorés.`;document.getElementById('applyImport').disabled=true;showTab('stock')});
+document.getElementById('clearImport').addEventListener('click',()=>{document.getElementById('vintedImportFile').value='';document.getElementById('importStatus').textContent='Aucun fichier analysé.';document.getElementById('importPreview').innerHTML='';document.getElementById('applyImport').disabled=true;importCandidates=[]});
+
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
+</script>
+</body></html>
